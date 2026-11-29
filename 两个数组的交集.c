@@ -36,13 +36,12 @@ int* intersection(int* nums1, int nums1Size, int* nums2, int nums2Size, int* ret
         hash[nums1[i]]++;
     }
     int* ans = malloc(sizeof(int) * (nums1Size + nums2Size));
-    int idx = 0;
+    *returnSize = 0;
     for (int i = 0; i < nums2Size; i++)
     {
         if (hash[nums2[i]])
-            ans[idx++] = nums2[i];
+            ans[(*returnSize)++] = nums2[i];
         hash[nums2[i]] = 0;
     }
-    *returnSize = idx;
     return ans;
 }
