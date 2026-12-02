@@ -26,7 +26,7 @@ bool isHappy(int n) {
     return true;
 }
 
-//方法二：数学
+//方法二：数学(非正式解法)
 bool isHappy(int n) {
     while (n != 1)
     {
