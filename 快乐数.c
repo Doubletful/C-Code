@@ -39,3 +39,14 @@ bool isHappy(int n) {
 }
 
 //方法三：快慢指针
+bool isHappy(int n) {
+    int slow = n, fast = n;
+    do
+    {
+        slow = getSum(slow);
+        fast = getSum(fast);
+        fast = getSum(fast);
+    }
+    while (slow != fast);
+    return slow == 1;
+}
