@@ -44,8 +44,7 @@ bool isHappy(int n) {
     do
     {
         slow = getSum(slow);
-        fast = getSum(fast);
-        fast = getSum(fast);
+        fast = getSum(getSum(fast));
     }
     while (slow != fast);
     return slow == 1;
