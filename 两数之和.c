@@ -12,8 +12,11 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
             {
                 ans[0] = i;
                 ans[1] = j;
+                break;
             }
         }
     }
     return ans;
 }
+
+//手动构建哈希后查找
