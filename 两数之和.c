@@ -19,7 +19,7 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
     return ans;
 }
 
-//手动构建哈希后查找
+//方法二：手动构建哈希后查找
 typedef struct {
     int num; //key
     int idx; //value
