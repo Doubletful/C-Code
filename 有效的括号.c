@@ -19,3 +19,19 @@ bool isValid(char* s) {
 }
 
 //方法二：分支转换括号
+bool isValid(char* s) {
+    int top = 0;
+    for (int i = 0; s[i]; i++)
+    {
+        char c = s[i];
+        if (c == '(')
+            s[top++] = ')';
+        else if (c == '[')
+            s[top++] = ']';
+        else if (c == '{')
+            s[top++] = '}';
+        else if (top == 0 || s[--top] != c)
+            return false;
+    }
+    return top == 0;
+}
