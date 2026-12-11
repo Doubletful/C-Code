@@ -19,10 +19,8 @@ int* searchRange(int* nums, int numsSize, int target, int* returnSize) {
     *returnSize = 2;
     ans[0] = lfind(nums, numsSize, target);
     if (ans[0] == numsSize || nums[ans[0]] != target)
-    {
         ans[0] = ans[1] = -1;
-        return ans;
-    }
-    ans[1] = lfind(nums, numsSize, target + 1) - 1;
+    else
+        ans[1] = lfind(nums, numsSize, target + 1) - 1;
     return ans;
 }
