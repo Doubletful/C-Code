@@ -17,15 +17,15 @@ int fourSumCount(int* nums1, int nums1Size, int* nums2, int nums2Size, int* nums
         {
             int t = nums1[i] + nums2[j];
             HASH_FIND_INT(map, &t, tmp);
-            if (tmp == NULL)
+            if (tmp)
+                tmp->cnt++;
+            else
             {
                 tmp = malloc(sizeof(HashEntry));
                 tmp->num = t;
                 tmp->cnt = 1;
                 HASH_ADD_INT(map, num, tmp);
             }
-            else
-                tmp->cnt++;
         }
     }
     int ans = 0;
