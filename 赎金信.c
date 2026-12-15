@@ -9,7 +9,7 @@ bool canConstruct(char* ransomNote, char* magazine) {
     }
     for (int i = 0; ransomNote[i]; i++)
     {
-        if (hash[ransomNote[i] - 'a']-- == 0)
+        if (--hash[ransomNote[i] - 'a'] < 0)
             return false;
     }
     return true;
