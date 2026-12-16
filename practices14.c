@@ -11,21 +11,15 @@ int string_compare(const char* str1, const char* str2)
 	{
 		//判断字符串相等的情况
 		if (*str1 == '\0')
-		{
 			return 0;
-		}
 		str1++;
 		str2++;
 	}
 	//比较不等字符返回比较结果
 	if (*str1 > *str2)
-	{
 		return 1;
-	}
 	else
-	{
 		return -1;
-	}
 }
 
 int main014()
@@ -36,17 +30,11 @@ int main014()
 	char arr2[] = "abcdef";
 	int r = string_compare(arr1, arr2);
 	if (r > 0)
-	{
 		printf("arr1 > arr2\n");
-	}
 	else if (r < 0)
-	{
 		printf("arr1 < arr2\n");
-	}
 	else
-	{
 		printf("arr1 == arr2");
-	}
 
 	return 0;
 }
