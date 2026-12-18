@@ -12,9 +12,9 @@ int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes
     int idx = 0;
     for (int i = 0; i < numsSize - 2; i++)
     {
-        if (i > 0 && nums[i] == nums[i - 1]) continue;
-        if (nums[i] + nums[i + 1] + nums[i + 2] > 0) break;
-        if (nums[i] + nums[numsSize - 1] + nums[numsSize - 2] < 0) continue;
+        if (i > 0 && nums[i] == nums[i - 1]) continue; //过滤重复的情况(i相同时，这次集合是上一次集合的子集)
+        if (nums[i] + nums[i + 1] + nums[i + 2] > 0) break; //剪枝
+        if (nums[i] + nums[numsSize - 1] + nums[numsSize - 2] < 0) continue; //剪枝
         int l = i + 1, r = numsSize - 1;
         while (l < r)
         {
@@ -31,8 +31,8 @@ int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes
                 touple[2] = nums[r];
                 ans[idx] = touple;
                 (*returnColumnSizes)[idx++] = 3;
-                for (l++; l < r && nums[l] == nums[l - 1]; l++);
-                for (r--; l < r && nums[r] == nums[r + 1]; r--);
+                for (l++; l < r && nums[l] == nums[l - 1]; l++); //过滤重复l
+                for (r--; l < r && nums[r] == nums[r + 1]; r--); //过滤重复r
             }
         }
     }
