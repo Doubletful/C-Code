@@ -25,11 +25,11 @@ int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes
                 j++;
             else
             {
-                int* touple = malloc(sizeof(int) * 3);
-                touple[0] = nums[i];
-                touple[1] = nums[j];
-                touple[2] = nums[k];
-                ans[idx] = touple;
+                int* tuple = malloc(sizeof(int) * 3);
+                tuple[0] = nums[i];
+                tuple[1] = nums[j];
+                tuple[2] = nums[k];
+                ans[idx] = tuple;
                 (*returnColumnSizes)[idx++] = 3;
                 for (j++; j < k && nums[j] == nums[j - 1]; j++); //过滤重复l
                 for (k--; j < k && nums[k] == nums[k + 1]; k--); //过滤重复r
