@@ -15,24 +15,24 @@ int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes
         if (i > 0 && nums[i] == nums[i - 1]) continue; //过滤重复的情况(i相同时，这次集合是上一次集合的子集)
         if (nums[i] + nums[i + 1] + nums[i + 2] > 0) break; //剪枝
         if (nums[i] + nums[numsSize - 1] + nums[numsSize - 2] < 0) continue; //剪枝
-        int l = i + 1, r = numsSize - 1;
-        while (l < r)
+        int j = i + 1, k = numsSize - 1;
+        while (j < k)
         {
-            int sum = nums[i] + nums[l] + nums[r];
+            int sum = nums[i] + nums[j] + nums[k];
             if (sum > 0)
-                r--;
+                k--;
             else if (sum < 0)
-                l++;
+                j++;
             else
             {
                 int* touple = malloc(sizeof(int) * 3);
                 touple[0] = nums[i];
-                touple[1] = nums[l];
-                touple[2] = nums[r];
+                touple[1] = nums[j];
+                touple[2] = nums[k];
                 ans[idx] = touple;
                 (*returnColumnSizes)[idx++] = 3;
-                for (l++; l < r && nums[l] == nums[l - 1]; l++); //过滤重复l
-                for (r--; l < r && nums[r] == nums[r + 1]; r--); //过滤重复r
+                for (j++; j < k && nums[j] == nums[j - 1]; j++); //过滤重复l
+                for (k--; j < k && nums[k] == nums[k + 1]; k--); //过滤重复r
             }
         }
     }
