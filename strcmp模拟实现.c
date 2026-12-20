@@ -22,7 +22,7 @@ int string_compare(const char* str1, const char* str2)
 		return -1;
 }
 
-int main014()
+int main()
 {
 	//模拟实现strcmp函数比较字符串
 
