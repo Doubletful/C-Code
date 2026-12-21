@@ -1,6 +1,6 @@
 //LeetCode    202.快乐数
 
-//一二三方法共用函数
+//方法一二三共用函数
 int getSum(int n)
 {
     int sum = 0;
