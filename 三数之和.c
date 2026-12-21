@@ -1,5 +1,6 @@
 //LeetCode    15.三数之和
 
+//方法一二共用函数
 int cmp(const void* p1, const void* p2)
 {
     return *(int*)p1 - *(int*)p2;
