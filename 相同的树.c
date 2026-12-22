@@ -1,4 +1,4 @@
-//LeetCode    100.相同的数
+//LeetCode    100.相同的树
 
 //方法一：递归判断
 bool isSameTree(struct TreeNode* p, struct TreeNode* q) {
