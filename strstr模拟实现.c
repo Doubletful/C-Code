@@ -26,10 +26,8 @@ char* string_string(const char* str1, const char* str2)
 		}
 		//当从p指向的字符到子串的末尾都相等
 		if (*s2 == '\0')
-		{
 			//返回被查找字符中第一个找到的子串的地址
 			return p;
-		}
 		//如果完整比较子串时内容不等，从开始比较的位置处加1继续比较
 		p++;
 	}
