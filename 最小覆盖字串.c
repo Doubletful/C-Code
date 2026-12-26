@@ -1,20 +1,6 @@
 //LeetCode    76.最小覆盖字串
 
-//方法一：滑动窗口，存储字母的个数
-bool is_satisfaction(int* cnt_s, int* cnt_t)
-{
-    for (int i = 'A'; i <= 'Z'; i++)
-    {
-        if (cnt_s[i] < cnt_t[i])
-            return false;
-    }
-    for (int i = 'a'; i <= 'z'; i++)
-    {
-        if (cnt_s[i] < cnt_t[i])
-            return false;
-    }
-    return true;
-}
+
 char* minWindow(char* s, char* t) {
     int cnt_s[128] = {0};
     int cnt_t[128] = {0};
