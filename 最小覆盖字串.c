@@ -43,7 +43,7 @@ char* minWindow(char* s, char* t) {
     return s + ans_l;
 }
 
-//方法二：优化，存储字母的个数和种类
+//方法二：优化，存储字母的个数和种类满足个数
 char* minWindow(char* s, char* t) {
     int hash[128] = {0};
     int tcnt = 0;
