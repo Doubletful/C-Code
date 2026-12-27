@@ -22,8 +22,7 @@ char* minWindow(char* s, char* t) {
     {
         cnt_t[t[i]]++;
     }
-    int ans_l = -1, ans_r = INT_MAX / 2; // -1表未找到答案的标志,除2避免溢出
-    int l = 0;
+    int ans_l = -1, ans_r = INT_MAX / 2, l = 0; // -1表未找到答案的标志,除2避免溢出
     for (int r = 0; s[r]; r++)
     {
         cnt_s[s[r]]++;
@@ -51,25 +50,18 @@ char* minWindow(char* s, char* t) {
     {
         tcnt += hash[t[i]]++ == 0;
     }
-    int ans_l = -1, ans_r = INT_MAX / 2;
-    int l = 0, scnt = 0;
+    int ans_l = -1, ans_r = INT_MAX / 2, l = 0, scnt = 0;
     for (int r = 0; s[r]; r++)
     {
-        int c = s[r];
-        hash[c]--;
-        if (hash[c] == 0)
-            scnt++;
+        scnt += --hash[s[r]] == 0;
         while (scnt == tcnt)
         {
             if (r - l < ans_r - ans_l)
             {
-                ans_r = r;
                 ans_l = l;
+                ans_r = r;
             }
-            int x = s[l++];
-            if (hash[x] == 0)
-                scnt--;
-            hash[x]++;
+            scnt -= hash[s[l++]]++ == 0;
         }
     }
     if (ans_l < 0)
