@@ -1,6 +1,6 @@
 //LeetCode    49.字母异位词分组
 
-//方法一：排序字母加排序分组
+//方法一：双排序(排序字母加分组)
 typedef struct {
     char* str;
     char key[101];
