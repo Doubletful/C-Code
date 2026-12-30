@@ -16,33 +16,36 @@ int cmp2(const void* a, const void* b)
     return strcmp(x->key, y->key);
 }
 char*** groupAnagrams(char** strs, int strsSize, int* returnSize, int** returnColumnSizes) {
+    //创建映射数组对应原字符串
     StrNode nodes[strsSize];
+    //排序strs内每个字符串的字母
     for (int i = 0; i < strsSize; i++)
     {
         nodes[i].str = strs[i];
         strcpy(nodes[i].key, strs[i]);
         qsort(nodes[i].key, strlen(strs[i]), sizeof(char), cmp1);
     }
+    //排序strs使字母异位词分组
     qsort(nodes, strsSize, sizeof(StrNode), cmp2);
-    *returnColumnSizes = calloc(strsSize, sizeof(int));
+    //开辟空间记录答案返回结果
+    char*** ans = malloc(sizeof(char**) * strsSize);
+    *returnColumnSizes = malloc(sizeof(char**) * strsSize);
     int cnt = 0;
-    for (int i = 0; i < strsSize; i++)
+    for (int start = 0; start < strsSize;)
     {
-        if (i == 0 || strcmp(nodes[i].key, nodes[i - 1].key))
-            cnt++;
-        (*returnColumnSizes)[cnt - 1]++;
-    }
-    int k = 0;
-    char*** ans = malloc(sizeof(char**) * cnt);
-    for (int i = 0; i < cnt; i++)
-    {
-        int len = (*returnColumnSizes)[i];
-        char** group = malloc(sizeof(char*) * len);
-        for (int j = 0; j < len; j++)
+        int end = start + 1;
+        while (end < strsSize && strcmp(nodes[start].key, nodes[end].key) == 0)
         {
-            group[j] = nodes[k++].str;
+            end++;
         }
-        ans[i] = group;
+        int len = end - start;
+        ans[cnt] = malloc(sizeof(char*) * len);
+        for (int i = 0; i < len; i++)
+        {
+            ans[cnt][i] = nodes[start + i].str;
+        }
+        (*returnColumnSizes)[cnt++] = len;
+        start = end;
     }
     *returnSize = cnt;
     return ans;
