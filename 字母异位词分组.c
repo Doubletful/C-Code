@@ -27,9 +27,9 @@ char*** groupAnagrams(char** strs, int strsSize, int* returnSize, int** returnCo
     }
     //排序strs使字母异位词分组
     qsort(nodes, strsSize, sizeof(StrNode), cmp2);
-    //开辟空间记录答案返回结果
     char*** ans = malloc(sizeof(char**) * strsSize);
     *returnColumnSizes = malloc(sizeof(char**) * strsSize);
+    //cnt记录组数，start和end统计每组的长度
     int cnt = 0;
     for (int start = 0; start < strsSize;)
     {
