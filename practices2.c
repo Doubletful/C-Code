@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-int main002()
+int main()
 {
 	//二分查找
 	//在一个升序的整型数组中查找指定的值n，找到返回n的下标，找不到返回-1
@@ -25,15 +25,11 @@ int main002()
 		mid = (left + right) / 2;
 		//中间值小于查找值
 		if (arr[mid] < n)
-		{
 			//更改左值下标缩小查找域
 			left = mid + 1;
-		}
 		else if (arr[mid] > n) //中间值大于查找值
-		{
 			//更改右值下标缩小查找域
 			right = mid - 1;
-		}
 		//找到返回输入值的下标
 		else
 		{
@@ -44,10 +40,7 @@ int main002()
 	}
 	//未找到返回-1
 	if (!flag)
-	{
 		printf("%d\n", -1);
-	}
 
 	return 0;
-
 }
