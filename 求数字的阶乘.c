@@ -5,9 +5,7 @@ int Fac(int n)
 {
 	//从n递减到1后从1乘归到n
 	if (n == 0)
-	{
 		return 1;
-	}
 	return n * Fac(n - 1);
 }
 
@@ -40,4 +38,3 @@ int main004()
 	
     return 0;
 }
-
