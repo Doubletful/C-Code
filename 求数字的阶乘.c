@@ -9,7 +9,7 @@ int Fac(int n)
 	return n * Fac(n - 1);
 }
 
-int main004()
+int main()
 {
 	//求1! + 2! + 3! + 4! + 5! + 6! + 7! + 8! + 9! + 10!的和，!代表阶乘
 
